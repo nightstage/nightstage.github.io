@@ -14,7 +14,6 @@ export const site = {
   addressLocality: "Madrid",
   addressRegion: "Comunidad de Madrid",
   postalCode: "28006",
-  basePrice: "300 €",
   mapsReviewsUrl:
     "https://www.google.com/maps/place/NIGHT+STAGE/@40.4275766,-3.6765617,17z/data=!4m8!3m7!1s0xd422956ba086689:0x50c9273485d0b549!8m2!3d40.4275725!4d-3.6739868!9m1!1b1!16s%2Fg%2F11z0yqvgtg?authuser=0&entry=ttu",
   mapsProfileUrl: "https://maps.google.com/?cid=5821227099889907017",
@@ -49,8 +48,6 @@ export type Service = {
   eyebrow: string;
   title: string;
   copy: string;
-  image: string;
-  imageAlt: string;
   metaTitle: string;
   metaDescription: string;
   h1: string;
@@ -62,7 +59,7 @@ export type Service = {
 
 const reservar = `Llama al ${site.phone}, escribe por WhatsApp o a ${site.email} con la fecha, el lugar y el tipo de evento. Te confirmamos la disponibilidad y te preparamos una propuesta.`;
 
-const precio = `La base orientativa parte de ${site.basePrice}. El precio final depende de la fecha, el lugar, las horas de servicio, el aforo y el sonido y la iluminación necesarios.`;
+const precio = `El precio depende de la fecha, el lugar, las horas de servicio, el aforo y el sonido y la iluminación necesarios. Cuéntanos tu evento y te preparamos un presupuesto a medida.`;
 
 export const services: Service[] = [
   {
@@ -70,9 +67,6 @@ export const services: Service[] = [
     eyebrow: "Bodas",
     title: "DJ para bodas en Madrid",
     copy: "Ceremonia, cóctel, cena y fiesta con una sesión pensada para acompañar cada tramo del día.",
-    image:
-      "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=82",
-    imageAlt: "Pareja de novios bailando en una boda",
     metaTitle: "DJ para bodas en Madrid | NIGHTSTAGE",
     metaDescription: `DJ para bodas en Madrid: ceremonia, cóctel, cena y baile con sonido e iluminación profesional. Consulta disponibilidad para tu fecha: ${site.phone}.`,
     h1: "DJ para bodas en Madrid",
@@ -122,9 +116,6 @@ export const services: Service[] = [
     eyebrow: "Empresa",
     title: "DJ para eventos corporativos",
     copy: "Ambientación elegante para cenas, presentaciones, networking y celebraciones de equipo en Madrid.",
-    image:
-      "https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=900&q=82",
-    imageAlt: "Evento de empresa con público y escenario",
     metaTitle: "DJ para eventos de empresa en Madrid | NIGHTSTAGE",
     metaDescription: `DJ y sonido para eventos corporativos en Madrid: cenas de empresa, presentaciones, networking y celebraciones de equipo. Pide propuesta: ${site.phone}.`,
     h1: "DJ para eventos de empresa en Madrid",
@@ -173,9 +164,6 @@ export const services: Service[] = [
     eyebrow: "Celebraciones",
     title: "DJ para fiestas privadas",
     copy: "Cumpleaños, comuniones y celebraciones con música adaptable por edades, energía y estilo.",
-    image:
-      "https://images.unsplash.com/photo-1505236858219-8359eb29e329?auto=format&fit=crop&w=900&q=82",
-    imageAlt: "Fiesta privada con luces y público bailando",
     metaTitle: "DJ para fiestas privadas en Madrid | NIGHTSTAGE",
     metaDescription: `DJ para cumpleaños, comuniones y fiestas privadas en Madrid, con sonido e iluminación. Consulta disponibilidad y precio: ${site.phone}.`,
     h1: "DJ para fiestas privadas en Madrid",
@@ -223,10 +211,10 @@ export const services: Service[] = [
 ];
 
 export const homeSteps = [
-  "Escuchamos el plan del evento",
-  "Preparamos música y tiempos",
-  "Montamos sonido e iluminación",
-  "Cuidamos la pista hasta el cierre",
+  { title: "Escuchamos el plan del evento", text: "Fecha, lugar, aforo, horarios y el ambiente que buscas." },
+  { title: "Preparamos música y tiempos", text: "Estilos, momentos clave y transiciones, con tu agenda en la mano." },
+  { title: "Montamos sonido e iluminación", text: "Equipo dimensionado según el espacio y el aforo." },
+  { title: "Cuidamos la pista hasta el cierre", text: "Lectura de la sala en directo y ajustes hasta el último tema." },
 ];
 
 export const homeFaqs: Faq[] = [
@@ -254,3 +242,150 @@ export const homeFaqs: Faq[] = [
 // Si la lista está vacía, la sección solo enlaza al perfil de Google.
 export type Review = { author: string; rating: number; text: string; when?: string };
 export const reviews: Review[] = [];
+
+
+// ---------- Portada: áreas de servicio (catálogo de servicios) ----------
+
+export type Area = {
+  n: string;
+  title: string;
+  intro?: string;
+  groups?: { label: string; text: string }[];
+  min?: number;
+  text?: string;
+  links?: { label: string; href: string }[];
+};
+
+export const areas: Area[] = [
+  {
+    n: "01",
+    title: "Producción técnica de eventos",
+    intro:
+      "Un equipo técnico que monta, opera y desmonta, para que el evento suene y se vea como lo has imaginado.",
+    groups: [
+      {
+        label: "Sonido",
+        text: "Técnicos de sonido FOH y de monitores e in-ear. Ajuste de PA, mesas digitales, sonorización de conciertos, bodas y eventos corporativos. Sonido para DJs, streaming y sonido híbrido.",
+      },
+      {
+        label: "Iluminación",
+        text: "Técnico de iluminación, diseño y programación de shows (Dashlight, Sunlite), operación en directo, timecode y diseño visual de escena.",
+      },
+      {
+        label: "Vídeo y pantallas",
+        text: "Técnicos de LED y procesadores, Resolume y visuales para DJs, realización multicámara, videowall, gestión de pantallas y streaming de eventos.",
+      },
+      {
+        label: "Escenario y producción",
+        text: "Stage manager, coordinación técnica y regiduría, hospitality técnico, montaje y desmontaje, producción integral del evento.",
+      },
+    ],
+  },
+  {
+    n: "02",
+    title: "DJs y artistas",
+    intro: "Sesiones y música en directo para cada tipo de público y de espacio.",
+    groups: [
+      {
+        label: "DJs",
+        text: "Bodas premium, corporativo, clubs, remember, urbano, techno / house, open format, hoteles, beach clubs y eventos privados.",
+      },
+      {
+        label: "Artistas",
+        text: "Cantantes, saxofonistas, violinistas LED, percusionistas, live acts y animación musical.",
+      },
+      {
+        label: "Shows",
+        text: "DJ + saxo, DJ + violinista, DJ + percusión, DJ show completo y espectáculos temáticos.",
+      },
+    ],
+    links: services.map((service) => ({ label: service.title, href: `/${service.slug}/` })),
+  },
+  {
+    n: "03",
+    title: "Alquiler técnico",
+    intro: "Equipo para tu evento, con montaje o sin él.",
+    min: 170,
+    groups: [
+      { label: "Audio", text: "PA, monitores, micrófonos inalámbricos, in-ear, mesas de sonido y cabinas DJ." },
+      { label: "Iluminación", text: "Cabezas móviles, wash, beam, PAR LED, hazer y máquinas de humo." },
+      { label: "FX", text: "Confeti, CO2, chispas frías, humo bajo y máquina de espuma." },
+      { label: "Vídeo", text: "Pantallas LED, TVs, proyectores, cámaras y switchers." },
+      { label: "Infraestructura", text: "Truss, tarimas, cableado y corriente." },
+    ],
+  },
+  {
+    n: "04",
+    title: "Eventos corporativos",
+    text: "Sonido de conferencia y microfonía, pantallas, streaming, DJ corporate, iluminación decorativa y producción técnica integral para presentaciones, cenas y celebraciones de equipo.",
+  },
+  {
+    n: "05",
+    title: "Bodas premium",
+    text: "Tres paquetes y extras para la ceremonia, el cóctel y la fiesta.",
+    links: [{ label: "Ver paquetes", href: "#bodas" }],
+  },
+  {
+    n: "06",
+    title: "Hoteles y beach clubs",
+    text: "DJ residente, música ambiente premium, técnicos de evento, producción semanal, visuales, sonido para rooftop, eventos sunset y branding musical del hotel.",
+  },
+  {
+    n: "07",
+    title: "Instalaciones audiovisuales",
+    text: "Sonido para restaurantes y gimnasios, iluminación arquitectónica, sistemas para hoteles, cabinas DJ fijas, LED fijo y sistemas audiovisuales.",
+  },
+  {
+    n: "08",
+    title: "Contenido y media",
+    text: "Aftermovies, reels de evento, fotografía, vídeo recap y streaming multicámara.",
+  },
+  {
+    n: "09",
+    title: "Consultoría para eventos",
+    text: "Diseño técnico, rider técnico, planos de escenario, consultoría audiovisual y dirección técnica externa.",
+  },
+];
+
+export const weddingPackages = [
+  { id: "silver", name: "SILVER", items: ["DJ de bodas", "Sonido"] },
+  { id: "gold", name: "GOLD", items: ["Todo lo de Silver", "Iluminación"] },
+  {
+    id: "platinum",
+    name: "PLATINUM",
+    items: ["Todo lo de Gold", "Vídeo", "FX", "Ceremonia", "Técnico dedicado"],
+  },
+];
+
+export const weddingExtras = [
+  "Sonido de ceremonia",
+  "Micrófonos",
+  "Saxo",
+  "Hora loca",
+  "Confeti",
+  "Chispas frías",
+  "Pantallas",
+  "Audiovisuales",
+];
+
+export const marqueeWords = ["DJ", "Sonido", "Iluminación", "Vídeo", "Escenario", "Efectos", "Producción"];
+
+export const eventTypes = [
+  "Boda",
+  "Evento de empresa",
+  "Fiesta privada",
+  "Hotel o beach club",
+  "Alquiler técnico",
+  "Otro",
+];
+
+export const needs = [
+  "DJ",
+  "Sonido",
+  "Iluminación",
+  "Vídeo y pantallas",
+  "Escenario y producción",
+  "Efectos especiales",
+  "Alquiler de equipo",
+  "Otro",
+];

@@ -1,10 +1,13 @@
 ---
-import heroVideoLoop from "../../assets/video/nightstage-hero-720.mp4";
 import Layout from "../layouts/Layout.astro";
 import ContactForm from "../components/ContactForm.astro";
 import {
   site,
   services,
+  areas,
+  weddingPackages,
+  weddingExtras,
+  marqueeWords,
   homeSteps,
   homeFaqs,
   reviews,
@@ -29,7 +32,6 @@ const structuredData = {
       description,
       telephone: site.phoneInternational,
       email: site.email,
-      priceRange: `Desde ${site.basePrice}`,
       address: {
         "@type": "PostalAddress",
         streetAddress: site.streetAddress,
@@ -78,129 +80,309 @@ const structuredData = {
     },
   ],
 };
+
+const starPath = "M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z";
+const tickPath = "M3 8.5l3.2 3.2L13 4.8";
+const bars = Array.from({ length: 56 });
 ---
 
 <Layout title={title} description={description} path="/" jsonLd={structuredData}>
-  <section class="hero" aria-label="DJ para eventos en Madrid" id="inicio">
-    <video
-      class="hero-video"
-      autoplay
-      muted
-      loop
-      playsinline
-      preload="metadata"
-      poster={site.heroPoster}
-      aria-hidden="true"
-    >
-      <source src={heroVideoLoop} type="video/mp4" />
-    </video>
-    <div class="shell hero-content">
-      <svg class="nightstage-logo hero-logo" viewBox="0 0 520 58" aria-hidden="true">
-        <line class="logo-line" x1="0" y1="29" x2="78" y2="29"></line>
-        <text class="logo-text" x="260" y="39" text-anchor="middle">NIGHT STAGE</text>
-        <line class="logo-line" x1="442" y1="29" x2="520" y2="29"></line>
-      </svg>
-      <p class="eyebrow">DJ profesional para eventos en Madrid</p>
-      <h1>DJ para eventos en Madrid con sonido e iluminación profesional.</h1>
-      <p class="hero-copy">
-        NIGHTSTAGE crea sesiones para bodas, empresas y celebraciones privadas con cabina DJ,
-        sonido potente, iluminación cuidada y lectura real de la sala.
+  <section class="ns-hero" id="inicio" aria-label="NIGHT STAGE, DJ y producción técnica en Madrid">
+    <div class="ns-hero-grid" aria-hidden="true"></div>
+    <div class="ns-beams" aria-hidden="true">
+      <div class="ns-beam b1"></div>
+      <div class="ns-beam b2"></div>
+      <div class="ns-beam b3"></div>
+      <div class="ns-beam b4"></div>
+      <div class="ns-beam b5"></div>
+    </div>
+    <div class="ns-hero-ns" aria-hidden="true">NS</div>
+
+    <div class="ns-wrap ns-hero-inner">
+      <div class="ns-pill ns-mono"><span class="ns-dot"></span>We create the night · Madrid</div>
+      <h1 class="ns-h1">
+        Producción técnica, DJs y espectáculo para eventos que <span class="ns-grad">se recuerdan.</span>
+      </h1>
+      <p class="ns-lead">
+        DJ para eventos en Madrid y producción completa: un solo equipo para el sonido, la
+        iluminación, el vídeo y la música de tu boda, tu evento de empresa o tu local.
       </p>
-      <div class="hero-actions">
-        <a class="button primary" href="#contacto">Consultar disponibilidad</a>
-        <a class="button ghost" href="#servicios">Ver servicios</a>
+      <div class="ns-actions">
+        <a class="ns-btn ns-btn--primary" href="#presupuesto">Pedir presupuesto</a>
+        <a class="ns-btn ns-btn--ghost" href="#servicios">Ver servicios</a>
+      </div>
+    </div>
+
+    <div class="ns-spectrum" aria-hidden="true">{bars.map(() => <i />)}</div>
+    <div class="ns-hero-edge"></div>
+  </section>
+
+  <div class="ns-mq-wrap" aria-hidden="true">
+    <div class="ns-mq-band">
+      <div class="ns-mq">
+        {
+          [0, 1].map(() => (
+            <div class="ns-mq-group">
+              {marqueeWords.map((word) => (
+                <>
+                  <span>{word}</span>
+                  <span class="ns-diamond" />
+                </>
+              ))}
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+
+  <section class="ns-facts" aria-label="Datos clave">
+    <div class="ns-wrap">
+      <div class="ns-facts-grid ns-glass">
+        <div class="ns-fact">
+          <div class="ns-fact-n ns-grad">{site.googleRating}</div>
+          <div class="ns-fact-l">en Google Maps · {site.googleReviewCount} reseñas</div>
+        </div>
+        <div class="ns-fact">
+          <div class="ns-fact-n ns-grad">{areas.length}</div>
+          <div class="ns-fact-l">áreas de servicio: del DJ al escenario completo</div>
+        </div>
+        <div class="ns-fact">
+          <div class="ns-fact-n ns-grad">1</div>
+          <div class="ns-fact-l">equipo para el evento completo: música, sonido, luz y vídeo</div>
+        </div>
       </div>
     </div>
   </section>
 
-  <aside class="stats" aria-label="Datos destacados">
-    <div class="stat">
-      <strong>DJ</strong>
-      <span>para eventos en Madrid</span>
-    </div>
-    <div class="stat">
-      <strong>Madrid</strong>
-      <span>servicio en la ciudad y alrededores</span>
-    </div>
-    <div class="stat">
-      <strong>{site.basePrice}</strong>
-      <span>desde, base orientativa de presupuesto</span>
-    </div>
-    <div class="stat">
-      <strong>Live</strong>
-      <span>música, sonido, luces y montaje</span>
-    </div>
-  </aside>
+  <section class="ns-sec" id="servicios" style="padding-bottom: 40px">
+    <div class="ns-wrap">
+      <div class="ns-mono ns-ac">01 — Servicios</div>
+      <h2 class="ns-h2">
+        Todo lo que hace falta para <span class="ns-grad">montar la noche.</span>
+      </h2>
+      <p class="ns-sub">
+        Del DJ al escenario: sonido, luces, vídeo y producción. Contrata el evento completo o solo
+        la parte que necesitas.
+      </p>
 
-  <section id="servicios">
-    <div class="shell">
-      <div class="section-head">
-        <span class="section-kicker">Eventos</span>
-        <h2>Servicios de DJ para eventos en Madrid y alrededores.</h2>
-        <p>
-          Elegimos la música con el plan sobre la mesa: horarios, invitados, momentos clave y el
-          punto exacto en el que la pista tiene que despegar.
-        </p>
-      </div>
-
-      <div class="service-grid">
+      <div class="ns-rows">
         {
-          services.map((service) => (
-            <article class="service-card">
-              <figure>
-                <img src={service.image} alt={service.imageAlt} loading="lazy" />
-              </figure>
-              <div class="service-body">
-                <span class="tag">{service.eyebrow}</span>
-                <h3>
-                  <a href={`/${service.slug}/`}>{service.title}</a>
-                </h3>
-                <p>{service.copy}</p>
-                <a class="card-link" href={`/${service.slug}/`}>
-                  Ver más sobre este servicio
-                </a>
+          areas.map((area) => (
+            <div class="ns-row">
+              <div class="ns-num" aria-hidden="true">{area.n}</div>
+              <div class="ns-row-title">
+                <h3>{area.title}</h3>
+                {area.intro && <p>{area.intro}</p>}
               </div>
-            </article>
+              <div class="ns-row-body">
+                {area.groups ? (
+                  <div class="ns-groups" style={area.min ? `--min: ${area.min}px` : undefined}>
+                    {area.groups.map((group) => (
+                      <div>
+                        <div class="ns-mono">{group.label}</div>
+                        <p>{group.text}</p>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <p class="ns-row-text">{area.text}</p>
+                )}
+                {area.links && (
+                  <p class="ns-links">
+                    {area.links.map((link) => (
+                      <a href={link.href}>{link.label}</a>
+                    ))}
+                  </p>
+                )}
+              </div>
+            </div>
           ))
         }
       </div>
     </div>
   </section>
 
-  <section class="local-seo" id="dj-para-eventos-madrid">
-    <div class="shell">
-      <div class="section-head">
-        <span class="section-kicker">Madrid</span>
-        <h2>DJ para eventos en Madrid con montaje cuidado de principio a fin.</h2>
-        <p>
-          Trabajamos en Madrid capital y alrededores para bodas, eventos de empresa, fiestas
-          privadas, comuniones y celebraciones que necesitan música, sonido e iluminación
-          profesional sin complicaciones.
-        </p>
+  <section class="ns-sec ns-bodas" id="bodas">
+    <div class="ns-wrap">
+      <div class="ns-mono ns-ac">02 — Bodas premium</div>
+      <h2 class="ns-h2">
+        Tu boda, de la ceremonia <span class="ns-grad">al último tema.</span>
+      </h2>
+      <p class="ns-sub">
+        Elige el paquete que encaja con tu día y añade extras para los momentos que quieras
+        destacar. Cada boda se presupuesta según fecha y espacio.
+      </p>
+
+      <div class="ns-tiers">
+        {
+          weddingPackages.map((tier) => (
+            <div class={`ns-tier ns-tier--${tier.id}`}>
+              <div class="ns-tier-in">
+                <div class="ns-tier-name">{tier.name}</div>
+                <ul>
+                  {tier.items.map((item) => (
+                    <li>
+                      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+                        <path
+                          d={tickPath}
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div class="ns-tier-price ns-mono">Precio: consultar</div>
+              </div>
+            </div>
+          ))
+        }
       </div>
-      <div class="seo-points">
-        <article class="seo-point">
+
+      <div class="ns-extras">
+        <div class="ns-mono">Extras</div>
+        <div class="ns-chips">
+          {weddingExtras.map((extra) => <span class="ns-chip">{extra}</span>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ns-sec ns-process" id="proceso">
+    <div class="ns-wrap">
+      <div class="ns-mono ns-ac">03 — Cómo trabajamos</div>
+      <h2 class="ns-h2">
+        Todo queda claro <span class="ns-grad">antes de que suene el primer tema.</span>
+      </h2>
+      <div class="ns-steps">
+        {
+          homeSteps.map((step, index) => (
+            <div class="ns-step">
+              <div class="ns-step-line">
+                <span class="ns-step-dot" />
+                <span class="ns-step-rule" />
+              </div>
+              <div class="ns-step-n" aria-hidden="true">{String(index + 1).padStart(2, "0")}</div>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="ns-sec" id="resenas">
+    <div class="ns-wrap">
+      <div class="ns-reviews-top">
+        <div class="ns-reviews-copy">
+          <div class="ns-mono ns-ac">04 — Reseñas</div>
+          <h2 class="ns-h2" style="max-width: 680px">
+            Lo que dicen quienes ya han <span class="ns-grad">contado con nosotros.</span>
+          </h2>
+          <div class="ns-pill ns-mono"><span class="ns-dot"></span>Perfil de Google Maps</div>
+          <p class="ns-sub" style="max-width: 520px">
+            Valoraciones de clientes en el perfil público de NIGHT STAGE en Google Maps. Lee las
+            opiniones antes de reservar.
+          </p>
+          <div class="ns-actions" style="margin-top: 32px">
+            <a
+              class="ns-btn ns-btn--ghost"
+              href={site.mapsReviewsUrl}
+              target="_blank"
+              rel="nofollow noopener"
+            >
+              Ver reseñas en Google
+            </a>
+          </div>
+        </div>
+        <div class="ns-score-wrap">
+          <div class="ns-score ns-glass">
+            <div class="ns-score-n ns-grad">{site.googleRating}</div>
+            <div class="ns-stars" role="img" aria-label="5 estrellas de 5">
+              {
+                [0, 1, 2, 3, 4].map(() => (
+                  <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d={starPath} fill="currentColor" />
+                  </svg>
+                ))
+              }
+            </div>
+            <div style="color: var(--ink-2)">de 5 en Google Maps</div>
+            <div class="ns-mono ns-ac" style="margin-top: 8px">{site.googleReviewCount} reseñas</div>
+          </div>
+        </div>
+      </div>
+
+      {
+        reviews.length > 0 && (
+          <div class="ns-review-grid" aria-label="Reseñas de Google">
+            {reviews.map((review) => (
+              <figure class="ns-review ns-glass">
+                <div class="ns-stars" aria-hidden="true">
+                  {Array.from({ length: review.rating }).map(() => (
+                    <svg width="18" height="18" viewBox="0 0 24 24">
+                      <path d={starPath} fill="currentColor" />
+                    </svg>
+                  ))}
+                </div>
+                <blockquote>{review.text}</blockquote>
+                <figcaption>
+                  <span class="ns-review-avatar" aria-hidden="true">
+                    {review.author.trim().charAt(0).toUpperCase()}
+                  </span>
+                  <span>
+                    <strong>{review.author}</strong>
+                    <small>Reseña de Google{review.when ? ` · ${review.when}` : ""}</small>
+                  </span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="ns-sec" id="dj-para-eventos-madrid" style="padding-top: 24px">
+    <div class="ns-wrap">
+      <div class="ns-mono ns-ac">Madrid</div>
+      <h2 class="ns-h2">
+        DJ para eventos en Madrid con <span class="ns-grad">montaje cuidado de principio a fin.</span>
+      </h2>
+      <p class="ns-sub">
+        Trabajamos en Madrid capital y alrededores para bodas, eventos de empresa, fiestas
+        privadas, comuniones y celebraciones que necesitan música, sonido e iluminación profesional
+        sin complicaciones.
+      </p>
+      <div class="ns-points">
+        <article class="ns-point ns-glass">
           <strong>Servicio local en Madrid</strong>
           <p>
             Atendemos eventos en el barrio de Salamanca, el centro de Madrid, fincas, hoteles,
             restaurantes y espacios privados de la Comunidad de Madrid.
           </p>
         </article>
-        <article class="seo-point">
+        <article class="ns-point ns-glass">
           <strong>Música adaptada al público</strong>
           <p>
             Preparamos estilos, momentos clave y transiciones para mantener la energía correcta
             durante cóctel, cena, baile y cierre.
           </p>
         </article>
-        <article class="seo-point">
+        <article class="ns-point ns-glass">
           <strong>Sonido e iluminación profesional</strong>
           <p>
-            Dimensionamos el equipo según aforo, espacio y horario para que el evento suene claro
-            y tenga presencia visual.
+            Dimensionamos el equipo según aforo, espacio y horario para que el evento suene claro y
+            tenga presencia visual.
           </p>
         </article>
-        <article class="seo-point">
+        <article class="ns-point ns-glass">
           <strong>Contacto directo</strong>
           <p>
             Consulta disponibilidad por teléfono, WhatsApp o correo con fecha, lugar, número de
@@ -211,142 +393,14 @@ const structuredData = {
     </div>
   </section>
 
-  <section class="equipment" id="sonido-e-iluminacion">
-    <div class="shell equipment-layout">
-      <div>
-        <div class="section-head">
-          <span class="section-kicker">Sonido e iluminación</span>
-          <h2>Montaje limpio, cabina preparada y una sala que respira música.</h2>
-          <p>
-            Equipo profesional para espacios privados, fincas, hoteles y salas de empresa en
-            Madrid y alrededores.
-          </p>
-        </div>
-        <div class="equipment-list">
-          <div class="equipment-item">
-            <span class="check">1</span>
-            <div>
-              <strong>Control DJ profesional</strong>
-              <p>Mezcla precisa para adaptar estilos, edades y momentos sin cortes bruscos.</p>
-            </div>
-          </div>
-          <div class="equipment-item">
-            <span class="check">2</span>
-            <div>
-              <strong>Sonido dimensionado</strong>
-              <p>Potencia ajustada al aforo para mantener claridad en cóctel, cena y baile.</p>
-            </div>
-          </div>
-          <div class="equipment-item">
-            <span class="check">3</span>
-            <div>
-              <strong>Iluminación de ambiente</strong>
-              <p>Escenas de color para entrada, primer baile, fiesta y cierre.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <figure class="equipment-photo">
-        <img
-          src="https://images.unsplash.com/photo-1571266028243-d220c6a7edbf?auto=format&fit=crop&w=1200&q=82"
-          alt="Cabina DJ profesional con luces"
-          loading="lazy"
-        />
-      </figure>
-    </div>
-  </section>
-
-  <section class="process" id="proceso">
-    <div class="shell">
-      <div class="section-head">
-        <span class="section-kicker">Cómo trabajamos</span>
-        <h2>Todo queda claro antes de que suene el primer tema.</h2>
-      </div>
-      <div class="steps">
-        {
-          homeSteps.map((step, index) => (
-            <article class="step">
-              <span class="step-number">{String(index + 1).padStart(2, "0")}</span>
-              <h3>{step}</h3>
-              <p>Agenda, estilo y necesidades técnicas se preparan con antelación.</p>
-            </article>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <section class="reviews" id="resenas">
-    <div class="shell">
-      <div class="section-head">
-        <span class="section-kicker">Reseñas</span>
-        <h2>Opiniones de NIGHT STAGE en Google.</h2>
-        <p>
-          Lee las valoraciones actualizadas en nuestro perfil público de Google Maps antes de
-          reservar.
-        </p>
-      </div>
-
-      <div class="reviews-panel">
-        <div class="reviews-header">
-          <div class="google-summary">
-            <a
-              class="google-name"
-              href={site.mapsReviewsUrl}
-              target="_blank"
-              rel="nofollow noopener"
-            >
-              NIGHT STAGE en Google Maps
-            </a>
-            <span class="reviews-rating">
-              {site.googleRating} de 5 · {site.googleReviewCount} reseñas
-            </span>
-            <span class="reviews-note">Valoración de clientes en el perfil de Google Maps.</span>
-          </div>
-          <a
-            class="button primary"
-            href={site.mapsReviewsUrl}
-            target="_blank"
-            rel="nofollow noopener"
-          >
-            Ver reseñas en Google
-          </a>
-        </div>
-
-        {
-          reviews.length > 0 && (
-            <div class="reviews-track" aria-label="Reseñas de Google">
-              {reviews.map((review) => (
-                <article class="review-card">
-                  <div class="review-author">
-                    <span class="review-avatar">{review.author.trim().charAt(0).toUpperCase()}</span>
-                    <div>
-                      <strong>{review.author}</strong>
-                      {review.when && <span>{review.when}</span>}
-                    </div>
-                  </div>
-                  <span class="review-source">{review.rating}/5 en Google</span>
-                  <p>{review.text}</p>
-                </article>
-              ))}
-            </div>
-          )
-        }
-      </div>
-    </div>
-  </section>
-
-  <section class="faq" id="preguntas-frecuentes">
-    <div class="shell">
-      <div class="section-head">
-        <span class="section-kicker">Preguntas frecuentes</span>
-        <h2>Contratar DJ para eventos en Madrid.</h2>
-      </div>
-      <div class="faq-list">
+  <section class="ns-sec ns-faq" id="preguntas-frecuentes">
+    <div class="ns-wrap">
+      <div class="ns-mono ns-ac">Preguntas frecuentes</div>
+      <h2 class="ns-h2">Contratar DJ para eventos en Madrid.</h2>
+      <div class="ns-faq-list">
         {
           homeFaqs.map((faq) => (
-            <article class="faq-item">
+            <article class="ns-faq-item ns-glass">
               <h3>{faq.question}</h3>
               <p>{faq.answer}</p>
             </article>
@@ -356,57 +410,50 @@ const structuredData = {
     </div>
   </section>
 
-  <section class="contact" id="contacto">
-    <div class="shell contact-layout">
-      <div>
-        <p class="eyebrow">Presupuesto y disponibilidad</p>
-        <h2>Cuéntanos fecha, lugar y tipo de evento.</h2>
-        <p>
-          Recibirás una propuesta ajustada al espacio, a los horarios y al formato de la
-          celebración.
+  <section class="ns-contact" id="contacto">
+    <div class="ns-wrap ns-contact-inner">
+      <div class="ns-contact-copy">
+        <div class="ns-mono ns-ac">05 — Contacto</div>
+        <h2 class="ns-h2 ns-h2--xl">Cuéntanos <span class="ns-grad">tu fecha.</span></h2>
+        <p class="ns-sub">
+          Dinos qué celebras, dónde y para cuántas personas. Te respondemos con un presupuesto
+          ajustado al espacio y a los horarios.
         </p>
-        <div class="hero-actions">
-          <a class="button primary" href={site.phoneHref}>Llamar ahora</a>
+        <div class="ns-actions">
           <a
-            class="button ghost"
+            class="ns-btn ns-btn--primary"
             href={whatsappHref()}
             target="_blank"
             rel="noopener noreferrer"
           >
-            WhatsApp
+            Escribir por WhatsApp
           </a>
-          <a class="button ghost" href={emailHref}>Correo</a>
+          <a class="ns-btn ns-btn--ghost" href={site.phoneHref}>Llamar al {site.phone}</a>
         </div>
 
-        <div class="contact-panel" aria-label="Información de contacto">
-          <div class="contact-row">
-            <span>Zona</span>
-            <strong>Madrid y alrededores</strong>
+        <div class="ns-info ns-glass" aria-label="Información de contacto">
+          <div class="ns-info-row">
+            <span>Correo</span>
+            <a href={emailHref}>{site.email}</a>
           </div>
-          <div class="contact-row">
-            <span>Servicios</span>
-            <strong>Bodas, empresa y celebraciones</strong>
-          </div>
-          <div class="contact-row">
-            <span>Desde</span>
-            <strong>{site.basePrice} según fecha y montaje</strong>
-          </div>
-          <div class="contact-row">
+          <div class="ns-info-row">
             <span>Teléfono</span>
-            <strong><a href={site.phoneHref}>{site.phone}</a></strong>
+            <a href={site.phoneHref}>{site.phone}</a>
           </div>
-          <div class="contact-row">
+          <div class="ns-info-row">
             <span>Dirección</span>
             <strong>{fullAddress}</strong>
           </div>
-          <div class="contact-row">
-            <span>Correo</span>
-            <strong><a href={emailHref}>{site.email}</a></strong>
+          <div class="ns-info-row">
+            <span>Zona</span>
+            <strong>Madrid y alrededores</strong>
           </div>
         </div>
       </div>
 
-      <ContactForm />
+      <div class="ns-form-wrap" id="presupuesto">
+        <ContactForm />
+      </div>
     </div>
   </section>
 </Layout>
