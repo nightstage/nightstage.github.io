@@ -1,65 +1,76 @@
 ---
-import { site } from "../data/site";
+import { site, eventTypes, needs } from "../data/site";
 ---
 
 <form
-  class="contact-form"
+  class="ns-form"
   data-contact-form
   data-whatsapp={site.whatsappNumber}
   data-email={site.email}
-  aria-label="Consulta de disponibilidad"
+  aria-label="Formulario de presupuesto"
 >
-  <h3>Consulta tu fecha</h3>
-  <p class="form-intro">
-    Rellena lo que sepas y elige cómo enviarlo. Se abrirá tu WhatsApp o tu correo con el mensaje
-    ya escrito.
-  </p>
+  <h3>Pide tu presupuesto</h3>
+  <p class="ns-form-intro">Cuanto más nos cuentes del evento, más ajustado será el presupuesto.</p>
 
-  <label>
-    <span>Nombre</span>
-    <input type="text" name="nombre" autocomplete="name" required />
-  </label>
+  <div class="ns-form-body">
+    <div class="ns-form-grid">
+      <label class="ns-field">
+        Nombre
+        <input class="ns-f" type="text" name="nombre" autocomplete="name" placeholder="Tu nombre" required />
+      </label>
+      <label class="ns-field">
+        Teléfono o correo
+        <input class="ns-f" type="text" name="contacto" autocomplete="email" placeholder="Dónde te respondemos" />
+      </label>
+      <label class="ns-field">
+        Tipo de evento
+        <select class="ns-f" name="tipo">
+          {eventTypes.map((type) => <option>{type}</option>)}
+        </select>
+      </label>
+      <label class="ns-field">
+        Fecha del evento
+        <input class="ns-f" type="date" name="fecha" />
+      </label>
+      <label class="ns-field">
+        Lugar o ciudad
+        <input class="ns-f" type="text" name="lugar" placeholder="Sala, hotel, finca…" />
+      </label>
+      <label class="ns-field">
+        Invitados (aprox.)
+        <input class="ns-f" type="number" name="invitados" min="1" inputmode="numeric" placeholder="Número de personas" />
+      </label>
+    </div>
 
-  <label>
-    <span>Tipo de evento</span>
-    <select name="tipo">
-      <option>Boda</option>
-      <option>Evento de empresa</option>
-      <option>Fiesta privada</option>
-      <option>Otro</option>
-    </select>
-  </label>
+    <fieldset class="ns-needs">
+      <legend>Qué necesitas</legend>
+      <div class="ns-chips">
+        {
+          needs.map((need) => (
+            <label class="ns-check">
+              <input type="checkbox" name="necesidades" value={need} />
+              {need}
+            </label>
+          ))
+        }
+      </div>
+    </fieldset>
 
-  <div class="form-row">
-    <label>
-      <span>Fecha</span>
-      <input type="date" name="fecha" />
+    <label class="ns-field">
+      Cuéntanos más
+      <textarea class="ns-f" name="comentarios" rows="4" placeholder="Horario, tipo de música, espacio, ideas…"></textarea>
     </label>
-    <label>
-      <span>Invitados (aprox.)</span>
-      <input type="number" name="invitados" min="1" inputmode="numeric" />
-    </label>
+
+    <div class="ns-form-actions">
+      <button type="button" class="ns-btn ns-btn--primary" data-send="whatsapp">Pedir por WhatsApp</button>
+      <button type="button" class="ns-btn ns-btn--ghost" data-send="email">Pedir por correo</button>
+    </div>
+
+    <p class="ns-form-note">
+      Se abrirá tu WhatsApp o tu correo con el mensaje ya escrito. Esta web no guarda lo que
+      escribes. Más información en la <a href="/privacidad/">política de privacidad</a>.
+    </p>
   </div>
-
-  <label>
-    <span>Lugar del evento</span>
-    <input type="text" name="lugar" placeholder="Finca, hotel, sala o zona de Madrid" />
-  </label>
-
-  <label>
-    <span>Comentarios</span>
-    <textarea name="comentarios" rows="3" placeholder="Horario, estilos de música, necesidades de sonido o luces…"></textarea>
-  </label>
-
-  <div class="form-actions">
-    <button type="button" class="button primary" data-send="whatsapp">Enviar por WhatsApp</button>
-    <button type="button" class="button ghost" data-send="email">Enviar por correo</button>
-  </div>
-
-  <p class="form-note">
-    Esta web no guarda lo que escribes. Más información en la
-    <a href="/privacidad/">política de privacidad</a>.
-  </p>
 </form>
 
 <script is:inline>
@@ -75,13 +86,16 @@ import { site } from "../data/site";
     const buildMessage = () => {
       const data = new FormData(form);
       const get = (key) => String(data.get(key) || "").trim();
-      const lines = ["Hola, me gustaría consultar disponibilidad con NIGHTSTAGE."];
+      const needs = data.getAll("necesidades").map((value) => String(value));
+      const lines = ["Hola, me gustaría pedir presupuesto a NIGHTSTAGE."];
       lines.push("");
       lines.push(`Nombre: ${get("nombre")}`);
+      if (get("contacto")) lines.push(`Contacto: ${get("contacto")}`);
       lines.push(`Tipo de evento: ${get("tipo")}`);
       if (get("fecha")) lines.push(`Fecha: ${formatDate(get("fecha"))}`);
       if (get("lugar")) lines.push(`Lugar: ${get("lugar")}`);
       if (get("invitados")) lines.push(`Invitados (aprox.): ${get("invitados")}`);
+      if (needs.length) lines.push(`Necesito: ${needs.join(", ")}`);
       if (get("comentarios")) {
         lines.push("");
         lines.push(get("comentarios"));
@@ -99,7 +113,7 @@ import { site } from "../data/site";
         const url = `https://wa.me/${form.dataset.whatsapp}?text=${encodeURIComponent(message)}`;
         window.open(url, "_blank", "noopener");
       } else {
-        const subject = `Consulta de disponibilidad (${new FormData(form).get("tipo")})`;
+        const subject = `Presupuesto (${new FormData(form).get("tipo")})`;
         window.location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
       }
     });
