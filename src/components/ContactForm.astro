@@ -1,0 +1,107 @@
+---
+import { site } from "../data/site";
+---
+
+<form
+  class="contact-form"
+  data-contact-form
+  data-whatsapp={site.whatsappNumber}
+  data-email={site.email}
+  aria-label="Consulta de disponibilidad"
+>
+  <h3>Consulta tu fecha</h3>
+  <p class="form-intro">
+    Rellena lo que sepas y elige cómo enviarlo. Se abrirá tu WhatsApp o tu correo con el mensaje
+    ya escrito.
+  </p>
+
+  <label>
+    <span>Nombre</span>
+    <input type="text" name="nombre" autocomplete="name" required />
+  </label>
+
+  <label>
+    <span>Tipo de evento</span>
+    <select name="tipo">
+      <option>Boda</option>
+      <option>Evento de empresa</option>
+      <option>Fiesta privada</option>
+      <option>Otro</option>
+    </select>
+  </label>
+
+  <div class="form-row">
+    <label>
+      <span>Fecha</span>
+      <input type="date" name="fecha" />
+    </label>
+    <label>
+      <span>Invitados (aprox.)</span>
+      <input type="number" name="invitados" min="1" inputmode="numeric" />
+    </label>
+  </div>
+
+  <label>
+    <span>Lugar del evento</span>
+    <input type="text" name="lugar" placeholder="Finca, hotel, sala o zona de Madrid" />
+  </label>
+
+  <label>
+    <span>Comentarios</span>
+    <textarea name="comentarios" rows="3" placeholder="Horario, estilos de música, necesidades de sonido o luces…"></textarea>
+  </label>
+
+  <div class="form-actions">
+    <button type="button" class="button primary" data-send="whatsapp">Enviar por WhatsApp</button>
+    <button type="button" class="button ghost" data-send="email">Enviar por correo</button>
+  </div>
+
+  <p class="form-note">
+    Esta web no guarda lo que escribes. Más información en la
+    <a href="/privacidad/">política de privacidad</a>.
+  </p>
+</form>
+
+<script is:inline>
+  (() => {
+    const form = document.querySelector("[data-contact-form]");
+    if (!form) return;
+
+    const formatDate = (value) => {
+      const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value || "");
+      return match ? `${match[3]}/${match[2]}/${match[1]}` : "";
+    };
+
+    const buildMessage = () => {
+      const data = new FormData(form);
+      const get = (key) => String(data.get(key) || "").trim();
+      const lines = ["Hola, me gustaría consultar disponibilidad con NIGHTSTAGE."];
+      lines.push("");
+      lines.push(`Nombre: ${get("nombre")}`);
+      lines.push(`Tipo de evento: ${get("tipo")}`);
+      if (get("fecha")) lines.push(`Fecha: ${formatDate(get("fecha"))}`);
+      if (get("lugar")) lines.push(`Lugar: ${get("lugar")}`);
+      if (get("invitados")) lines.push(`Invitados (aprox.): ${get("invitados")}`);
+      if (get("comentarios")) {
+        lines.push("");
+        lines.push(get("comentarios"));
+      }
+      return lines.join("\n");
+    };
+
+    form.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-send]");
+      if (!button) return;
+      if (!form.reportValidity()) return;
+
+      const message = buildMessage();
+      if (button.dataset.send === "whatsapp") {
+        const url = `https://wa.me/${form.dataset.whatsapp}?text=${encodeURIComponent(message)}`;
+        window.open(url, "_blank", "noopener");
+      } else {
+        const subject = `Consulta de disponibilidad (${new FormData(form).get("tipo")})`;
+        window.location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
+      }
+    });
+  })();
+</script>

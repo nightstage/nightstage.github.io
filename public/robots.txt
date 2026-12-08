@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://nightstage-es.com/sitemap.xml
+Sitemap: https://nightstage.es/sitemap.xml

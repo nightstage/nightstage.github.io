@@ -1,0 +1,105 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { site, owner } from "../data/site";
+
+const title = "Política de privacidad | NIGHTSTAGE";
+const description = "Cómo trata NIGHTSTAGE los datos personales de quienes le contactan.";
+---
+
+<Layout title={title} description={description} path="/privacidad/">
+  <section class="legal">
+    <div class="shell legal-content">
+      <h1>Política de privacidad</h1>
+      <p class="legal-updated">Última actualización: 8 de diciembre de 2026</p>
+
+      <h2>1. Responsable del tratamiento</h2>
+      <ul>
+        <li><strong>Responsable:</strong> {owner.name}</li>
+        <li><strong>NIF:</strong> {owner.nif}</li>
+        <li><strong>Domicilio:</strong> {owner.address}</li>
+        <li><strong>Correo electrónico:</strong> <a href={`mailto:${owner.email}`}>{owner.email}</a></li>
+        <li><strong>Teléfono:</strong> <a href={site.phoneHref}>{owner.phone}</a></li>
+      </ul>
+
+      <h2>2. Qué datos tratamos y para qué</h2>
+      <p>
+        Tratamos los datos que nos facilitas cuando nos contactas por teléfono, WhatsApp o correo
+        electrónico, o cuando preparas un mensaje con el formulario de esta web: nombre, medio de
+        contacto, tipo de evento, fecha, lugar, número aproximado de invitados y los comentarios
+        que quieras añadir.
+      </p>
+      <p>Usamos estos datos para:</p>
+      <ul>
+        <li>responder a tu consulta y comprobar la disponibilidad de tu fecha;</li>
+        <li>preparar una propuesta o presupuesto;</li>
+        <li>gestionar el servicio, la facturación y la contabilidad si finalmente lo contratas.</li>
+      </ul>
+
+      <h2>3. Base jurídica</h2>
+      <ul>
+        <li>
+          Tu consentimiento, que otorgas al ponerte en contacto con nosotros por voluntad propia.
+        </li>
+        <li>
+          La aplicación de medidas precontractuales a petición tuya (presupuestos) y la ejecución
+          del contrato si lo contratas.
+        </li>
+        <li>El cumplimiento de obligaciones legales fiscales y contables.</li>
+      </ul>
+
+      <h2>4. El formulario de la web</h2>
+      <p>
+        El formulario de contacto de esta web no envía los datos a ningún servidor. Al pulsar
+        «Enviar por WhatsApp» o «Enviar por correo», tu dispositivo abre la aplicación
+        correspondiente con el mensaje ya escrito, y solo se envía si tú lo mandas desde ella. Esta
+        web no almacena lo que escribes en el formulario.
+      </p>
+
+      <h2>5. Conservación</h2>
+      <p>
+        Conservamos tus datos mientras atendemos tu consulta. Si no llega a contratarse ningún
+        servicio, los eliminamos pasado un tiempo razonable. Si contratas, los conservamos durante
+        los plazos que exigen la normativa fiscal y mercantil.
+      </p>
+
+      <h2>6. Destinatarios</h2>
+      <p>
+        No cedemos tus datos a terceros, salvo obligación legal. Para prestar el servicio usamos
+        proveedores que actúan como encargados del tratamiento:
+      </p>
+      <ul>
+        <li>Google Workspace, para el correo electrónico y el almacenamiento de documentos.</li>
+        <li>
+          Meta (WhatsApp), si nos escribes por esa aplicación, conforme a sus propias condiciones.
+        </li>
+        <li>Nuestra gestoría, para la facturación y las obligaciones fiscales, si contratas.</li>
+      </ul>
+      <p>
+        Algunos de estos proveedores pueden tratar datos fuera del Espacio Económico Europeo, con
+        las garantías adecuadas que exige la normativa.
+      </p>
+
+      <h2>7. Tus derechos</h2>
+      <p>
+        Puedes ejercer los derechos de acceso, rectificación, supresión, oposición, limitación del
+        tratamiento y portabilidad escribiendo a
+        <a href={`mailto:${owner.email}`}>{owner.email}</a>, indicando el derecho que quieres
+        ejercer. Si consideras que tus datos no se tratan correctamente, puedes presentar una
+        reclamación ante la Agencia Española de Protección de Datos
+        (<a href="https://www.aepd.es" target="_blank" rel="noopener noreferrer">www.aepd.es</a>).
+      </p>
+
+      <h2>8. Seguridad</h2>
+      <p>
+        Aplicamos medidas técnicas y organizativas razonables para proteger tus datos frente a
+        accesos no autorizados, pérdida o alteración.
+      </p>
+
+      <h2>9. Cambios en esta política</h2>
+      <p>
+        Podemos actualizar esta política cuando cambien la web o la normativa. La fecha de la
+        última actualización figura al principio de esta página.
+      </p>
+    </div>
+  </section>
+</Layout>
