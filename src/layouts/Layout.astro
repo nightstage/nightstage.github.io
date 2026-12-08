@@ -1,0 +1,101 @@
+---
+import "../styles/global.css";
+import { site, whatsappHref } from "../data/site";
+
+interface Props {
+  title: string;
+  description: string;
+  path?: string;
+  jsonLd?: unknown;
+  noindex?: boolean;
+}
+
+const { title, description, path = "/", jsonLd, noindex = false } = Astro.props;
+const canonical = new URL(path, site.url).href;
+const ogImage = new URL(site.ogImage, site.url).href;
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={noindex ? "noindex, follow" : "index, follow"} />
+    <meta name="geo.region" content="ES-MD" />
+    <meta name="geo.placename" content="Madrid" />
+    <meta name="theme-color" content="#050505" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <header class="site-header">
+      <nav class="nav" aria-label="Principal">
+        <a class="brand" href="/" aria-label="NIGHTSTAGE, inicio">
+          <svg class="nightstage-logo brand-logo" viewBox="0 0 520 58" role="img" aria-label="NIGHT STAGE">
+            <line class="logo-line" x1="0" y1="29" x2="78" y2="29"></line>
+            <text class="logo-text" x="260" y="39" text-anchor="middle">NIGHT STAGE</text>
+            <line class="logo-line" x1="442" y1="29" x2="520" y2="29"></line>
+          </svg>
+        </a>
+        <div class="nav-links">
+          <a href="/#servicios">Servicios</a>
+          <a href="/#sonido-e-iluminacion">Sonido y luces</a>
+          <a href="/#resenas">Reseñas</a>
+          <a href="/#proceso">Proceso</a>
+        </div>
+        <a class="button primary" href="/#contacto">Pedir fecha</a>
+      </nav>
+    </header>
+
+    <main id="contenido">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span class="footer-copy">© {year} NIGHTSTAGE. Todos los derechos reservados.</span>
+        <nav class="footer-links" aria-label="Información legal">
+          <a href="/aviso-legal/">Aviso legal</a>
+          <a href="/privacidad/">Privacidad</a>
+          <a href="/cookies/">Cookies</a>
+        </nav>
+        <span class="footer-credit">
+          Desarrollo web:
+          <a href="https://www.mlabsmusic.com/" target="_blank" rel="noreferrer">M Labs Music</a>
+        </span>
+      </div>
+    </footer>
+
+    <a
+      class="whatsapp-fab"
+      href={whatsappHref()}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Escribir por WhatsApp"
+    >
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor">
+        <path d="M3 3h18a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H9l-5 4v-4H3a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"></path>
+      </svg>
+      <span>WhatsApp</span>
+    </a>
+  </body>
+</html>

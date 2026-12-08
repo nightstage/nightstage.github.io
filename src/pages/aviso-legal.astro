@@ -1,0 +1,92 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { site, owner } from "../data/site";
+
+const title = "Aviso legal | NIGHTSTAGE";
+const description = "Aviso legal e información del titular de la web nightstage.es.";
+---
+
+<Layout title={title} description={description} path="/aviso-legal/">
+  <section class="legal">
+    <div class="shell legal-content">
+      <h1>Aviso legal</h1>
+      <p class="legal-updated">Última actualización: 8 de diciembre de 2026</p>
+
+      <h2>1. Datos del titular</h2>
+      <p>
+        En cumplimiento de la Ley 34/2002, de Servicios de la Sociedad de la Información y de
+        Comercio Electrónico, se informa de que el titular de este sitio web es:
+      </p>
+      <ul>
+        <li><strong>Titular:</strong> {owner.name}</li>
+        <li><strong>NIF:</strong> {owner.nif}</li>
+        <li><strong>Nombre comercial:</strong> {site.name} ({site.displayName})</li>
+        <li><strong>Domicilio:</strong> {owner.address}</li>
+        <li><strong>Correo electrónico:</strong> <a href={`mailto:${owner.email}`}>{owner.email}</a></li>
+        <li><strong>Teléfono:</strong> <a href={site.phoneHref}>{owner.phone}</a></li>
+        <li><strong>Actividad:</strong> {owner.activity}</li>
+        <li><strong>Sitio web:</strong> {site.url.replace("https://", "")}</li>
+      </ul>
+
+      <h2>2. Objeto y condiciones de uso</h2>
+      <p>
+        Este sitio web ofrece información sobre los servicios de DJ, sonido e iluminación para
+        eventos de {site.name} en Madrid y alrededores. Navegar por la web implica aceptar este
+        aviso legal. Si no estás de acuerdo con su contenido, te rogamos que no uses el sitio.
+      </p>
+      <p>
+        El usuario se compromete a utilizar la web de forma lícita y a no realizar actuaciones que
+        puedan dañar, inutilizar o sobrecargar el sitio.
+      </p>
+
+      <h2>3. Información y precios orientativos</h2>
+      <p>
+        Los contenidos de la web tienen carácter informativo. Los precios indicados, como el
+        «desde {site.basePrice}», son orientativos y no constituyen una oferta vinculante. Cada
+        servicio se presupuesta según la fecha, el lugar, la duración, el aforo y las necesidades
+        de sonido e iluminación, y se confirma mediante una propuesta o presupuesto individual.
+      </p>
+
+      <h2>4. Propiedad intelectual e industrial</h2>
+      <p>
+        Los textos, el diseño, el logotipo, los vídeos y el resto de contenidos propios de este
+        sitio pertenecen al titular o se usan con la debida autorización. Queda prohibida su
+        reproducción, distribución o transformación sin permiso previo y por escrito.
+      </p>
+      <p>
+        Algunas imágenes de esta web proceden de Unsplash y se utilizan conforme a la licencia de
+        esa plataforma. Los nombres y marcas de terceros que aparezcan pertenecen a sus respectivos
+        propietarios.
+      </p>
+
+      <h2>5. Responsabilidad</h2>
+      <p>
+        El titular procura que la información de la web sea correcta y esté actualizada, pero no
+        garantiza la ausencia de errores ni la disponibilidad continua del sitio. No se hace
+        responsable de los daños derivados de interrupciones del servicio, fallos técnicos o del
+        uso indebido de la información publicada.
+      </p>
+
+      <h2>6. Enlaces a otros sitios</h2>
+      <p>
+        Esta web contiene enlaces a sitios de terceros, como Google Maps, WhatsApp o el sitio del
+        desarrollador. El titular no controla esos sitios ni se responsabiliza de su contenido o de
+        sus políticas de privacidad.
+      </p>
+
+      <h2>7. Protección de datos y cookies</h2>
+      <p>
+        El tratamiento de datos personales se explica en la
+        <a href="/privacidad/">política de privacidad</a>. La información sobre cookies está en la
+        <a href="/cookies/">política de cookies</a>.
+      </p>
+
+      <h2>8. Legislación aplicable</h2>
+      <p>
+        Este aviso legal se rige por la legislación española. Para cualquier controversia serán
+        competentes los juzgados y tribunales que correspondan conforme a la normativa aplicable,
+        incluidas las normas de protección de consumidores y usuarios.
+      </p>
+    </div>
+  </section>
+</Layout>

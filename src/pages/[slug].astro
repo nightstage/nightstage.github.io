@@ -1,0 +1,173 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { site, services, emailHref, whatsappHref } from "../data/site";
+import type { Service } from "../data/site";
+
+export function getStaticPaths() {
+  return services.map((service) => ({
+    params: { slug: service.slug },
+    props: { service },
+  }));
+}
+
+interface Props {
+  service: Service;
+}
+
+const { service } = Astro.props;
+const path = `/${service.slug}/`;
+const pageUrl = `${site.url}${path}`;
+const others = services.filter((item) => item.slug !== service.slug);
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": `${pageUrl}#service`,
+      name: service.title,
+      description: service.metaDescription,
+      url: pageUrl,
+      areaServed: [
+        { "@type": "City", name: "Madrid" },
+        { "@type": "AdministrativeArea", name: "Comunidad de Madrid" },
+      ],
+      provider: {
+        "@type": "EntertainmentBusiness",
+        "@id": `${site.url}/#business`,
+        name: site.name,
+        url: `${site.url}/`,
+        telephone: site.phoneInternational,
+        email: site.email,
+      },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Inicio", item: `${site.url}/` },
+        { "@type": "ListItem", position: 2, name: service.title, item: pageUrl },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: service.faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: { "@type": "Answer", text: faq.answer },
+      })),
+    },
+  ],
+};
+---
+
+<Layout
+  title={service.metaTitle}
+  description={service.metaDescription}
+  path={path}
+  jsonLd={structuredData}
+>
+  <section class="page-hero">
+    <div class="shell">
+      <nav class="breadcrumb" aria-label="Ruta">
+        <a href="/">Inicio</a>
+        <span aria-hidden="true">/</span>
+        <span>{service.eyebrow}</span>
+      </nav>
+      <p class="eyebrow">{service.eyebrow}</p>
+      <h1>{service.h1}</h1>
+      <p class="hero-copy">{service.intro}</p>
+      <div class="hero-actions">
+        <a class="button primary" href="/#contacto">Consultar disponibilidad</a>
+        <a
+          class="button ghost"
+          href={whatsappHref(`Hola, me gustaría consultar disponibilidad para: ${service.title}.`)}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Escribir por WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="shell">
+      <div class="section-head">
+        <span class="section-kicker">Qué incluye</span>
+        <h2>{service.title} con sonido e iluminación profesional.</h2>
+      </div>
+      <div class="seo-points">
+        {
+          service.includes.map((item) => (
+            <article class="seo-point">
+              <strong>{item.title}</strong>
+              <p>{item.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="process">
+    <div class="shell">
+      <div class="section-head">
+        <span class="section-kicker">Cómo trabajamos</span>
+        <h2>Así preparamos tu evento.</h2>
+      </div>
+      <div class="steps">
+        {
+          service.steps.map((step, index) => (
+            <article class="step">
+              <span class="step-number">{String(index + 1).padStart(2, "0")}</span>
+              <h3>{step}</h3>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="faq">
+    <div class="shell">
+      <div class="section-head">
+        <span class="section-kicker">Preguntas frecuentes</span>
+        <h2>{service.title}: dudas habituales.</h2>
+      </div>
+      <div class="faq-list">
+        {
+          service.faqs.map((faq) => (
+            <article class="faq-item">
+              <h3>{faq.question}</h3>
+              <p>{faq.answer}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="shell">
+      <h2>¿Hablamos de tu fecha?</h2>
+      <p>
+        Llama al <a href={site.phoneHref}>{site.phone}</a> o escribe a
+        <a href={emailHref}>{site.email}</a> con la fecha, el lugar y el tipo de evento.
+      </p>
+      <div class="hero-actions">
+        <a class="button primary" href="/#contacto">Pedir propuesta</a>
+        <a class="button ghost" href={site.phoneHref}>Llamar ahora</a>
+      </div>
+      <p class="other-services">
+        También: {
+          others.map((item, index) => (
+            <>
+              {index > 0 && " · "}
+              <a href={`/${item.slug}/`}>{item.title}</a>
+            </>
+          ))
+        }
+      </p>
+    </div>
+  </section>
+</Layout>
