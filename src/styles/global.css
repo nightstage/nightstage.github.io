@@ -896,6 +896,11 @@ textarea:focus-visible {
 
 /* ---------- Pie de página ---------- */
 
+/* Deja sitio para que el botón flotante no tape el pie */
+.site-footer {
+  padding-bottom: 96px;
+}
+
 .footer-links {
   display: flex;
   flex-wrap: wrap;
