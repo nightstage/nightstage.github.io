@@ -45,6 +45,7 @@ export type Faq = { question: string; answer: string };
 
 export type Service = {
   slug: string;
+  group: "dj" | "tecnica";
   eyebrow: string;
   title: string;
   copy: string;
@@ -64,6 +65,7 @@ const precio = `El precio depende de la fecha, el lugar, las horas de servicio, 
 export const services: Service[] = [
   {
     slug: "dj-bodas-madrid",
+    group: "dj",
     eyebrow: "Bodas",
     title: "DJ para bodas en Madrid",
     copy: "Ceremonia, cóctel, cena y fiesta con una sesión pensada para acompañar cada tramo del día.",
@@ -113,6 +115,7 @@ export const services: Service[] = [
   },
   {
     slug: "dj-eventos-empresa-madrid",
+    group: "dj",
     eyebrow: "Empresa",
     title: "DJ para eventos corporativos",
     copy: "Ambientación elegante para cenas, presentaciones, networking y celebraciones de equipo en Madrid.",
@@ -161,6 +164,7 @@ export const services: Service[] = [
   },
   {
     slug: "dj-fiestas-privadas-madrid",
+    group: "dj",
     eyebrow: "Celebraciones",
     title: "DJ para fiestas privadas",
     copy: "Cumpleaños, comuniones y celebraciones con música adaptable por edades, energía y estilo.",
@@ -206,6 +210,156 @@ export const services: Service[] = [
           "Sí. El servicio incluye cabina DJ, sonido adaptado al espacio e iluminación de ambiente.",
       },
       { question: "¿Cómo consulto disponibilidad?", answer: reservar },
+    ],
+  },
+  {
+    slug: "alquiler-sonido-iluminacion-madrid",
+    group: "tecnica",
+    eyebrow: "Alquiler técnico",
+    title: "Alquiler de sonido e iluminación",
+    copy: "Equipo de audio, iluminación, efectos, vídeo e infraestructura para tu evento.",
+    metaTitle: "Alquiler de sonido e iluminación en Madrid | NIGHTSTAGE",
+    metaDescription: `Alquiler de sonido, iluminación, pantallas LED y efectos para eventos en Madrid, con técnico y montaje si lo necesitas. Pide presupuesto: ${site.phone}.`,
+    h1: "Alquiler de sonido e iluminación en Madrid",
+    intro:
+      "Tanto si necesitas solo el material como si prefieres que nos ocupemos de todo, NIGHTSTAGE alquila equipo de audio, iluminación, vídeo e infraestructura para eventos en Madrid y alrededores.",
+    includes: [
+      {
+        title: "Audio",
+        text: "PA, monitores, micrófonos inalámbricos, in-ear, mesas de sonido y cabinas DJ.",
+      },
+      {
+        title: "Iluminación",
+        text: "Cabezas móviles, wash, beam, PAR LED, hazer y máquinas de humo.",
+      },
+      {
+        title: "Efectos FX",
+        text: "Confeti, CO2, chispas frías, humo bajo y máquina de espuma.",
+      },
+      {
+        title: "Vídeo e infraestructura",
+        text: "Pantallas LED, TVs, proyectores, cámaras y switchers, además de truss, tarimas, cableado y corriente.",
+      },
+    ],
+    steps: [
+      "Nos cuentas el tipo de evento, el espacio y el aforo",
+      "Te proponemos el equipo necesario, con técnico si lo quieres",
+      "Acordamos montaje, horarios y recogida",
+      "Montamos y comprobamos todo antes del evento",
+    ],
+    faqs: [
+      { question: "¿Cuánto cuesta alquilar sonido e iluminación en Madrid?", answer: precio },
+      {
+        question: "¿Qué equipo se puede alquilar?",
+        answer:
+          "Audio, iluminación, efectos, pantallas y vídeo, e infraestructura como truss, tarimas y cableado. Dinos qué necesitas y te preparamos el presupuesto.",
+      },
+      {
+        question: "¿Se puede contratar también el técnico y el montaje?",
+        answer:
+          "Sí. Podemos incluir técnicos de sonido, iluminación o vídeo y encargarnos del montaje y el desmontaje.",
+      },
+      { question: "¿Cómo pido un presupuesto?", answer: reservar },
+    ],
+  },
+  {
+    slug: "produccion-tecnica-eventos-madrid",
+    group: "tecnica",
+    eyebrow: "Producción técnica",
+    title: "Producción técnica de eventos",
+    copy: "Sonido, iluminación, vídeo y escenario con un equipo técnico que monta, opera y desmonta.",
+    metaTitle: "Producción técnica de eventos en Madrid | NIGHTSTAGE",
+    metaDescription: `Producción técnica de eventos en Madrid: técnicos de sonido, iluminación y vídeo, stage manager y montaje de escenario. Pide presupuesto: ${site.phone}.`,
+    h1: "Producción técnica de eventos en Madrid",
+    intro:
+      "Un evento se nota cuando todo suena, se ve y funciona a su hora. NIGHTSTAGE pone el equipo técnico, con sonido, iluminación, vídeo y escenario, para que tú te ocupes de tus invitados.",
+    includes: [
+      {
+        title: "Sonido",
+        text: "Técnicos de sonido FOH y de monitores e in-ear, ajuste de PA, mesas digitales y sonorización de conciertos, bodas y eventos corporativos.",
+      },
+      {
+        title: "Iluminación",
+        text: "Técnico de iluminación, diseño y programación de shows, operación en directo y diseño visual de escena.",
+      },
+      {
+        title: "Vídeo y pantallas",
+        text: "Técnicos de LED y procesadores, visuales para DJs, realización multicámara, videowall y streaming de eventos.",
+      },
+      {
+        title: "Escenario y producción",
+        text: "Stage manager, coordinación técnica y regiduría, montaje y desmontaje y producción integral del evento.",
+      },
+    ],
+    steps: [
+      "Nos cuentas el formato del evento, el espacio y el horario",
+      "Definimos las necesidades técnicas y el equipo humano",
+      "Montamos y probamos antes de que lleguen los invitados",
+      "Operamos durante el evento y desmontamos al terminar",
+    ],
+    faqs: [
+      { question: "¿Cuánto cuesta la producción técnica de un evento en Madrid?", answer: precio },
+      {
+        question: "¿Qué incluye la producción técnica?",
+        answer:
+          "Equipo humano y material de sonido, iluminación, vídeo y escenario, con coordinación técnica, montaje y desmontaje. Se ajusta a cada evento.",
+      },
+      {
+        question: "¿Trabajáis en conciertos, bodas y eventos de empresa?",
+        answer:
+          "Sí. Cubrimos sonorización de conciertos, bodas y eventos corporativos en Madrid y alrededores.",
+      },
+      { question: "¿Cómo pido un presupuesto?", answer: reservar },
+    ],
+  },
+  {
+    slug: "dj-hoteles-beach-clubs-madrid",
+    group: "tecnica",
+    eyebrow: "Hoteles y beach clubs",
+    title: "DJ y música para hoteles y beach clubs",
+    copy: "DJ residente, música ambiente premium, rooftop y eventos sunset con producción técnica.",
+    metaTitle: "DJ para hoteles y beach clubs en Madrid | NIGHTSTAGE",
+    metaDescription: `DJ residente, música ambiente premium y eventos sunset para hoteles, rooftops y beach clubs en Madrid, con producción técnica. Consulta: ${site.phone}.`,
+    h1: "DJ para hoteles y beach clubs en Madrid",
+    intro:
+      "La música define cómo se vive un hotel, un rooftop o un beach club. NIGHTSTAGE aporta DJ residente, música ambiente y el equipo técnico para que cada servicio tenga el ambiente que encaja con vuestra marca.",
+    includes: [
+      {
+        title: "DJ residente",
+        text: "Sesiones regulares adaptadas al ritmo del local, al público y a cada franja del día.",
+      },
+      {
+        title: "Música ambiente premium",
+        text: "Selección musical cuidada para recepción, restaurante, terraza y zonas comunes.",
+      },
+      {
+        title: "Eventos sunset y rooftop",
+        text: "Sonido pensado para terrazas y eventos al atardecer, con el volumen y la calidad que cada espacio pide.",
+      },
+      {
+        title: "Producción y visuales",
+        text: "Técnicos de evento, producción semanal, visuales y branding musical del hotel.",
+      },
+    ],
+    steps: [
+      "Conocemos el espacio, el público y la marca",
+      "Diseñamos la propuesta musical y técnica",
+      "Instalamos y probamos el equipo",
+      "Programamos la producción semanal y los eventos especiales",
+    ],
+    faqs: [
+      {
+        question: "¿Podéis ser el DJ residente de nuestro hotel o local?",
+        answer:
+          "Sí. Ofrecemos DJ residente y producción semanal. Cuéntanos el formato y la frecuencia que buscáis.",
+      },
+      { question: "¿Cuánto cuesta un DJ para un hotel o beach club en Madrid?", answer: precio },
+      {
+        question: "¿Os encargáis también del sonido y las luces?",
+        answer:
+          "Sí. Podemos aportar técnicos de evento y equipo de sonido, iluminación y visuales adaptado al espacio.",
+      },
+      { question: "¿Cómo empezamos?", answer: reservar },
     ],
   },
 ];
@@ -256,6 +410,16 @@ export type Area = {
   links?: { label: string; href: string }[];
 };
 
+const pageLinks = (group: Service["group"]) =>
+  services
+    .filter((service) => service.group === group)
+    .map((service) => ({ label: service.h1, href: `/${service.slug}/` }));
+
+const pageLink = (slug: string) => {
+  const service = services.find((item) => item.slug === slug);
+  return service ? [{ label: service.h1, href: `/${service.slug}/` }] : [];
+};
+
 export const areas: Area[] = [
   {
     n: "01",
@@ -280,6 +444,7 @@ export const areas: Area[] = [
         text: "Stage manager, coordinación técnica y regiduría, hospitality técnico, montaje y desmontaje, producción integral del evento.",
       },
     ],
+    links: pageLink("produccion-tecnica-eventos-madrid"),
   },
   {
     n: "02",
@@ -299,7 +464,7 @@ export const areas: Area[] = [
         text: "DJ + saxo, DJ + violinista, DJ + percusión, DJ show completo y espectáculos temáticos.",
       },
     ],
-    links: services.map((service) => ({ label: service.title, href: `/${service.slug}/` })),
+    links: pageLinks("dj"),
   },
   {
     n: "03",
@@ -313,6 +478,7 @@ export const areas: Area[] = [
       { label: "Vídeo", text: "Pantallas LED, TVs, proyectores, cámaras y switchers." },
       { label: "Infraestructura", text: "Truss, tarimas, cableado y corriente." },
     ],
+    links: pageLink("alquiler-sonido-iluminacion-madrid"),
   },
   {
     n: "04",
@@ -329,6 +495,7 @@ export const areas: Area[] = [
     n: "06",
     title: "Hoteles y beach clubs",
     text: "DJ residente, música ambiente premium, técnicos de evento, producción semanal, visuales, sonido para rooftop, eventos sunset y branding musical del hotel.",
+    links: pageLink("dj-hoteles-beach-clubs-madrid"),
   },
   {
     n: "07",

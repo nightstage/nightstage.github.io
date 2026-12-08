@@ -16,8 +16,8 @@ import {
   whatsappHref,
 } from "../data/site";
 
-const title = "DJ para eventos en Madrid | Bodas y empresas | NIGHTSTAGE";
-const description = `DJ para eventos en Madrid: bodas, empresas y fiestas privadas. Sonido, iluminación y cabina profesional. Consulta disponibilidad: ${site.phone}.`;
+const title = "DJ para eventos en Madrid | Sonido y producción | NIGHTSTAGE";
+const description = `DJ para bodas y eventos de empresa en Madrid con sonido, iluminación y producción técnica. Pide presupuesto: ${site.phone}.`;
 const ogImage = new URL(site.ogImage, site.url).href;
 
 const structuredData = {
@@ -44,10 +44,12 @@ const structuredData = {
         { "@type": "City", name: "Madrid" },
         { "@type": "AdministrativeArea", name: "Comunidad de Madrid" },
       ],
+      geo: { "@type": "GeoCoordinates", latitude: 40.4275725, longitude: -3.6739868 },
+      hasMap: site.mapsProfileUrl,
       sameAs: [site.mapsProfileUrl],
       hasOfferCatalog: {
         "@type": "OfferCatalog",
-        name: "Servicios de DJ para eventos en Madrid",
+        name: "Servicios de DJ y producción técnica para eventos en Madrid",
         itemListElement: services.map((service) => ({
           "@type": "Offer",
           itemOffered: {
@@ -101,11 +103,11 @@ const bars = Array.from({ length: 56 });
     <div class="ns-wrap ns-hero-inner">
       <div class="ns-pill ns-mono"><span class="ns-dot"></span>We create the night · Madrid</div>
       <h1 class="ns-h1">
-        Producción técnica, DJs y espectáculo para eventos que <span class="ns-grad">se recuerdan.</span>
+        DJ, producción técnica y espectáculo para eventos en Madrid que <span class="ns-grad">se recuerdan.</span>
       </h1>
       <p class="ns-lead">
-        DJ para eventos en Madrid y producción completa: un solo equipo para el sonido, la
-        iluminación, el vídeo y la música de tu boda, tu evento de empresa o tu local.
+        Un solo equipo para el sonido, la iluminación, el vídeo y la música de tu boda, tu evento
+        de empresa o tu local.
       </p>
       <div class="ns-actions">
         <a class="ns-btn ns-btn--primary" href="#presupuesto">Pedir presupuesto</a>

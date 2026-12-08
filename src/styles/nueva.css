@@ -15,6 +15,10 @@
   --mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
+html {
+  overflow-x: clip;
+}
+
 body {
   font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 17px;
@@ -104,6 +108,7 @@ body {
 
 .ns-sec {
   padding: 96px 0;
+  overflow-x: clip;
 }
 
 .ns-h2 {
@@ -335,7 +340,7 @@ body {
 .ns-h1 {
   max-width: 1100px;
   margin: 28px 0 0;
-  font-size: clamp(40px, 6.2vw, 96px);
+  font-size: clamp(38px, 5.8vw, 88px);
   line-height: 0.98;
   letter-spacing: -0.04em;
   font-weight: 800;
@@ -1186,6 +1191,20 @@ textarea.ns-f {
   font-size: 12px;
 }
 
+.ns-footer-services {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+  padding-top: 20px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.ns-footer-services .ns-mono {
+  color: var(--text);
+}
+
 .ns-footer-links {
   display: flex;
   flex-wrap: wrap;
@@ -1221,6 +1240,19 @@ textarea.ns-f {
 @media (max-width: 719px) {
   .ns-nav a:not(.ns-btn) {
     display: none;
+  }
+
+  .ns-beam.b2,
+  .ns-beam.b4 {
+    display: none;
+  }
+
+  .ns-beam {
+    mix-blend-mode: normal;
+  }
+
+  .ns-score-wrap::before {
+    inset: -20px;
   }
 
   .ns-hero-inner {

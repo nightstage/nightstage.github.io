@@ -1,7 +1,7 @@
 ---
 import "../styles/global.css";
 import "../styles/nueva.css";
-import { site, whatsappHref } from "../data/site";
+import { site, services, whatsappHref } from "../data/site";
 
 interface Props {
   title: string;
@@ -24,17 +24,25 @@ const year = new Date().getFullYear();
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="robots" content={noindex ? "noindex, follow" : "index, follow"} />
+    <meta
+      name="robots"
+      content={noindex ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1"}
+    />
     <meta name="geo.region" content="ES-MD" />
     <meta name="geo.placename" content="Madrid" />
-    <meta name="theme-color" content="#050505" />
+    <meta name="theme-color" content="#0a0c0f" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;700;800&family=Syncopate:wght@700&display=swap"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;700;800&family=Syncopate:wght@700&display=swap" />
+    </noscript>
     <link rel="canonical" href={canonical} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_ES" />
@@ -92,6 +100,10 @@ const year = new Date().getFullYear();
           <a href="https://www.mlabsmusic.com/" target="_blank" rel="noreferrer">M Labs Music</a>
         </div>
       </div>
+      <nav class="ns-wrap ns-footer-services" aria-label="Servicios">
+        <span class="ns-mono">Servicios</span>
+        {services.map((service) => <a href={`/${service.slug}/`}>{service.h1}</a>)}
+      </nav>
       <div class="ns-footer-mark" aria-hidden="true">NIGHT STAGE</div>
     </footer>
 
